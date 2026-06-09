@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(204, 100%, 97%);
+  --color-foreground: hsl(222, 47%, 11%);
+  --color-primary: hsl(160, 84%, 39%);
+  --color-primary-dark: hsl(160, 84%, 29%);
+  --color-secondary: hsl(199, 89%, 94%);
+  --color-secondary-foreground: hsl(222, 47%, 11%);
+  --color-accent: hsl(43, 96%, 89%);
+  --color-border: hsl(199, 50%, 86%);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --color-background: hsl(222, 47%, 7%);
+  --color-foreground: hsl(204, 100%, 97%);
+  --color-primary: hsl(160, 84%, 39%);
+  --color-primary-dark: hsl(160, 84%, 29%);
+  --color-secondary: hsl(222, 37%, 16%);
+  --color-secondary-foreground: hsl(204, 100%, 97%);
+  --color-accent: hsl(43, 74%, 38%);
+  --color-border: hsl(222, 30%, 22%);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-background/80 backdrop-blur-md border border-border shadow-sm rounded-2xl;
+  }
+  .dark .glass {
+    @apply bg-background/80 border-border/50 shadow-black/50 rounded-2xl;
+  }
+  .glass-card {
+    @apply bg-background/90 backdrop-blur-lg border border-border shadow-md rounded-2xl;
+  }
+  .dark .glass-card {
+    @apply bg-background/90 border-border/60 shadow-black/60 rounded-2xl;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-emerald-600;
+  }
+}
